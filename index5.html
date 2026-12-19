@@ -1,0 +1,102 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GPT Prompt</title>
+<style>
+:root{--p:#059669;--b:#ecfdf5;--c:#fff;--t:#111827;--m:#d1fae5}
+body.dk{--c:#1e293b;--t:#f1f5f9;--m:#16352c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--b);color:var(--t);padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:var(--c);display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 10px #0001}
+header img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--m)}header b{flex:1;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--m);color:var(--t);border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
+.tg{background:#229ed9;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #229ed988}70%{box-shadow:0 0 0 12px #0000}100%{box-shadow:0 0 0 0 #0000}}
+.w{padding:12px 14px;max-width:680px;margin:auto}input,select{width:100%;padding:12px 16px;border:1px solid var(--p);border-radius:24px;background:var(--c);color:var(--t);font-size:15px}
+h3{margin:18px 0 8px}.g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.h{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}.h .card{min-width:150px}
+.card{background:var(--c);border-radius:16px;padding:8px;box-shadow:0 2px 8px #0001;cursor:pointer;position:relative;transition:.2s}.card:hover{transform:translateY(-3px)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.card b{display:block;font-size:14px;margin:6px 2px}
+.bd{position:absolute;top:14px;left:14px;background:var(--p);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px}
+.box{background:var(--m);border:1px solid var(--p);border-radius:14px;padding:14px;line-height:1.7;white-space:pre-wrap;position:relative;overflow:hidden}
+.box.cl{max-height:120px}.bt{width:100%;padding:14px;border:0;border-radius:14px;background:var(--p);color:#fff;font-size:16px;font-weight:700;margin-top:10px;cursor:pointer;text-align:center;display:block;text-decoration:none}
+.bt.t{background:var(--p);filter:brightness(.85)}.pv{width:100%;border-radius:14px;margin:8px 0}.st{font-size:34px;cursor:pointer;color:#ccc}.st.on{color:#f5a623}
+nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(92%,460px);background:var(--c);border-radius:30px;display:flex;box-shadow:0 4px 20px #0003;padding:6px}
+nav a{flex:1;text-align:center;padding:8px;border-radius:24px;font-size:12px;cursor:pointer}nav a.on{background:var(--p);color:#fff}nav a span{display:block;font-size:20px}
+#ts{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--p);color:#fff;padding:10px 20px;border-radius:20px;display:none;z-index:9}
+.on1{background:var(--c);border-radius:16px;padding:14px;text-align:center;font-weight:700;color:var(--p);margin-top:12px}
+.bt svg{margin-right:6px;vertical-align:-4px}h3 svg{vertical-align:-4px}nav a span svg{display:block;margin:auto}.bd{display:inline-flex;align-items:center;gap:4px}.ct{position:absolute;top:14px;right:14px;background:#000a;color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;display:inline-flex;gap:4px;align-items:center}
+.sh{display:flex;align-items:center;gap:8px;margin:18px 0 8px;color:var(--p)}.sh b{color:var(--t);font-size:17px;flex:1}.nb{background:var(--c);border-radius:10px;padding:2px 10px;font-size:13px;color:var(--t)}
+.dt{margin:14px 0 10px}.ci{background:var(--c);border-radius:16px;padding:14px;margin-bottom:12px;display:flex;gap:14px;align-items:center;box-shadow:0 2px 8px #0001}.ci.col{display:block}.ci>img{width:84px;height:84px;border-radius:12px;object-fit:cover}.ci>div{flex:1}
+.kv{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:14px}.kv span{opacity:.7}
+.ch2{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--m);padding-bottom:8px;margin-bottom:10px;font-weight:700;color:var(--p)}.ch2 span{display:inline-flex;gap:6px;align-items:center}
+.cb,.sm{background:var(--c);color:var(--p);border:1px solid var(--p);border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;display:inline-flex;gap:6px;align-items:center}.sm{margin-top:10px}
+.tx{white-space:pre-wrap;line-height:1.7}.tx.cl{max-height:150px;overflow:hidden}
+body.dk{--b:#0f172a}
+.sb{position:relative}.sb>svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.55;pointer-events:none}.sb input{padding-left:44px}
+.card b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card{padding:8px 8px 4px}
+.rk{position:absolute;right:14px;bottom:44px;background:#f97316;color:#fff;border-radius:50%;width:26px;height:26px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tx.cl{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.bt.d{background:color-mix(in srgb,var(--p) 55%,#000);filter:none}.bt.t{filter:none}
+header img:not([src]){visibility:hidden}
+.h{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}.h::-webkit-scrollbar{display:none}
+.h .card{flex:0 0 120px;width:120px;min-width:120px;padding:5px 5px 2px;border-radius:14px}
+.h .card img{border-radius:10px}.h .card b{font-size:12px;margin:4px 2px}
+.h .bd{top:9px;left:9px;font-size:10px;padding:1px 6px}.h .ct{top:9px;right:9px;font-size:10px;padding:1px 6px}
+.h .rk{right:9px;bottom:30px;width:22px;height:22px;font-size:10px}
+</style></head><body>
+<header><img id="lg" alt=""><b id="nm">GPT Prompt</b><select id="ln" style="width:auto;max-width:92px;padding:6px;font-size:13px;border-radius:12px"><option value="bn">বাংলা</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="fr">Français (CA)</option><option value="es">Español (US)</option><option value="ar">العربية</option><option value="hi">हिन्दी</option></select><a id="tl" class="ib tg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></a><button class="ib" id="dm" aria-label="theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button></header>
+<div class="w"><div class="sb" id="sb" style="margin-top:4px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" data-ad="search" oninput="R()"></div><div id="m"></div></div><div id="ts"></div>
+<nav><a data-r="home" onclick="go('home')"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><i id="n1"></i></a><a data-r="ai" data-ad="tab" onclick="go('ai')"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><path d="M9 16h6"/></svg></span><i id="n2"></i></a><a data-r="pr" onclick="go('pr')"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><i id="n3"></i></a></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-database-compat.min.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyAiKE27x5B0w7iEtCBkqKuJxM7INkDkn2g",authDomain:"gpt-prompt-679b0.firebaseapp.com",databaseURL:"https://gpt-prompt-679b0-default-rtdb.firebaseio.com",projectId:"gpt-prompt-679b0",storageBucket:"gpt-prompt-679b0.firebasestorage.app",messagingSenderId:"845992766559",appId:"1:845992766559:web:9b9621caa30fd3c960ffea"});
+const I={"layers": "<path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 13l9 5 9-5\"/>","home": "<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/>", "robot": "<rect x=\"4\" y=\"8\" width=\"16\" height=\"12\" rx=\"3\"/><path d=\"M12 8V4\"/><circle cx=\"12\" cy=\"3\" r=\"1\"/><path d=\"M9 16h6\"/>", "sliders": "<path d=\"M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0\"/><circle cx=\"15\" cy=\"6\" r=\"2\"/><circle cx=\"9\" cy=\"12\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/>", "send": "<path d=\"M22 2L11 13\"/><path d=\"M22 2l-7 20-4-9-9-4z\"/>", "moon": "<path d=\"M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z\"/>", "up": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M15 7h6v6\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 012-2h9\"/>", "dl": "<path d=\"M12 3v12\"/><path d=\"M7 10l5 5 5-5\"/><path d=\"M4 20h16\"/>", "bar": "<path d=\"M5 20V10M12 20V4M19 20v-7\"/>", "mega": "<path d=\"M3 11v2a1 1 0 001 1h3l8 4V6L7 10H4a1 1 0 00-1 1z\"/><path d=\"M19 8a5 5 0 010 8\"/>", "palette": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 000 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.5-2.5H17a4 4 0 004-4A9 9 0 0012 3z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18\"/>", "trash": "<path d=\"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3\"/>", "up2": "<path d=\"M12 16V4\"/><path d=\"M7 9l5-5 5 5\"/><path d=\"M4 20h16\"/>", "cd": "<path d=\"M6 9l6 6 6-6\"/>", "cu": "<path d=\"M6 15l6-6 6 6\"/>"},ic=(n,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const D=firebase.database(),$=i=>document.getElementById(i);
+const TH={green:["#059669","#ecfdf5"],blue:["#2563eb","#eff6ff"],purple:["#7c3aed","#f5f3ff"],red:["#dc2626","#fef2f2"],yellow:["#ca8a04","#fefce8"],pink:["#db2777","#fdf2f8"],black:["#111827","#f3f4f6"],orange:["#ea580c","#fff7ed"],teal:["#0d9488","#f0fdfa"],dark:["#10b981","#0f172a"]};
+const TR={bn:{upd:"আপডেট",all:"সব কনটেন্ট",tap:"রেটিং দিতে তারকায় চাপুন",rtp:"এই প্রম্পটে রেটিং দিন",rtr:"এই প্রিসেটে রেটিং দিন",sp:"প্রম্পট খুঁজুন...",sr:"প্রিসেট খুঁজুন...",home:"হোম",ai:"এআই প্রম্পট",pr:"প্রিসেট",s:"খুঁজুন...",cp:"কপি",ch:"এখানে কপি করুন",mo:"আরও দেখুন",ls:"কম দেখুন",tg:"টেলিগ্রামে যোগ দিন",dl:"প্রিসেট ডাউনলোড",rt:"রেটিং দিন",tr:"ট্রেন্ডিং",ab:"বিজ্ঞাপন দেখে ব্যাক করে আবার চাপুন",lp:"সর্বশেষ প্রম্পট",lr:"সর্বশেষ প্রিসেট",on:"জন অনলাইন",ok:"কপি হয়েছে",dk:"ডাউনলোড শুরু হয়েছে",ps:"প্রম্পট স্ক্রিপ্ট",pi:"প্রিসেট তথ্য",th:"ধন্যবাদ",ne:"কিছু পাওয়া যায়নি",cn:"কপি",dn:"ডাউনলোড"},
+en:{upd:"Updated",all:"All Content",tap:"Tap a star to rate",rtp:"Rate this Prompt",rtr:"Rate this Preset",sp:"Search prompts...",sr:"Search presets...",home:"Home",ai:"AI Prompt",pr:"Preset",s:"Search...",cp:"Copy",ch:"COPY HERE",mo:"Show More",ls:"Show Less",tg:"JOIN TELEGRAM",dl:"DOWNLOAD PRESET",rt:"Rate this",tr:"Trending",ab:"Ad opened - go back and tap again",lp:"Latest Prompts",lr:"Latest Presets",on:"Users Online",ok:"Copied!",dk:"Download started",th:"Thanks!",ne:"Nothing found",cn:"Copies",dn:"Downloads",ps:"Prompt Script",pi:"Preset Information"}};
+let L=localStorage.l||"bn",S={},P={},Q={},rt=["home"],SID=localStorage.sid||(localStorage.sid=Math.random().toString(36).slice(2)+Date.now().toString(36));
+const t=k=>(TR[L]&&TR[L][k])||TR.en[k]||k,esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const e=$("ts");e.textContent=m;e.style.display="block";setTimeout(()=>e.style.display="none",2000)}
+function sty(){const c=TH[S.theme]||TH.green;const r=document.documentElement.style;r.setProperty("--p",c[0]);r.setProperty("--b",c[1]);r.setProperty("--m",S.theme=="dark"?"#16352c":c[1]);if(S.theme=="dark")document.body.classList.add("dk");
+$("nm").textContent=S.name||"GPT Prompt";if(S.logo)$("lg").src=S.logo;$("tl").href=S.tg||"#";document.title=S.name||"GPT Prompt";$("sb").style.display=S.search==false?"none":""}
+function lab(){$("q").placeholder=t(rt[0]=="pr"?"sr":"sp");$("n1").textContent=t("home");$("n2").textContent=t("ai");$("n3").textContent=t("pr");document.documentElement.dir=L=="ar"?"rtl":"ltr"}
+$("ln").value=L;$("ln").onchange=e=>{L=localStorage.l=e.target.value;lab();R()};$("dm").onclick=()=>document.body.classList.toggle("dk");
+D.ref("settings").on("value",s=>{S=s.val()||{};sty();R()});D.ref("prompts").on("value",s=>{P=s.val()||{};R()});D.ref("presets").on("value",s=>{Q=s.val()||{};R()});
+const arr=(o,k)=>Object.values(o).filter(x=>x.pub).sort((a,b)=>b.ts-a.ts).map(x=>({...x,k}));
+const card=(x,rk)=>`<div class="card" data-ad="open" onclick="go('${x.k}','${x.id}')"><img loading="lazy" src="${x.thumb||""}" alt=""><span class="bd">${ic(x.k=="p"?"robot":"sliders",13)} ${x.k=="p"?"AI":"Premium"}</span>${(x.k=="p"?x.copies:x.downs)?`<span class="ct">${ic(x.k=="p"?"copy":"dl",12)} ${x.k=="p"?x.copies:x.downs}</span>`:""}${rk?`<span class="rk">#${rk}</span>`:""}<b>${esc(x.title)}</b></div>`;
+function go(r,id){if((r=="p"||r=="r")&&!(r=="p"?P:Q)[id])return;$("q").value="";rt=[r,id];history.pushState({rt},"");R();scrollTo(0,0)}
+history.replaceState({rt:["home"]},"");addEventListener("popstate",e=>{rt=(e.state&&e.state.rt)||["home"];R();scrollTo(0,0)});
+const sec=(i,k,n)=>`<div class="sh">${ic(i)}<b>${t(k)}</b><span class="nb">${n}</span></div>`;
+function R(){lab();const q=$("q").value.trim().toLowerCase(),m=$("m"),a=arr(P,"p"),b=arr(Q,"r"),d=rt[0]=="p"||rt[0]=="r",tab=d?(rt[0]=="p"?"ai":"pr"):rt[0];
+document.querySelectorAll("nav a").forEach(n=>n.classList.toggle("on",n.dataset.r==tab));$("sb").style.display=(d||S.search===false)?"none":"";
+if(d)return detail(m);
+const list=tab=="pr"?b:a;
+if(q){const f=list.filter(x=>(x.title||"").toLowerCase().includes(q));m.innerHTML=f.length?`<div class="g">${f.map(x=>card(x)).join("")}</div>`:`<p>${t("ne")}</p>`;return}
+if(tab=="pr"){m.innerHTML=list.length?`<div class="g">${list.map(x=>card(x)).join("")}</div>`:`<p>${t("ne")}</p>`;return}
+const tr=a.filter(x=>x.trend).slice(0,S.n||10);
+m.innerHTML=(tr.length?sec("up","tr",tr.length)+`<div class="h">${tr.map((x,i)=>card(x,i+1)).join("")}</div>`:"")+sec("layers","all",a.length)+`<div class="g">${a.map(x=>card(x)).join("")}</div>`+(S.footer?`<p style="text-align:center;opacity:.7">${esc(S.footer)}</p>`:"")+`<p id="oc" style="text-align:center;opacity:.7;font-size:13px"></p>`;cnt()}
+function detail(m){const k=rt[0],x=(k=="p"?P:Q)[rt[1]];if(!x||!x.pub){m.innerHTML=`<p>${t("ne")}</p>`;return}const cp=k=="p",txt=(cp?x.text:x.info)||"",tg=x.tg||S.tg||"#",n=cp?(x.copies||0):(x.downs||0),big=txt.length>260;
+m.innerHTML=`<h2 class="dt">${esc(x.title)}</h2>${x.preview?`<img class="pv" src="${x.preview}" alt="">`:""}
+<div class="ci"><img src="${x.thumb}" alt=""><div><div class="kv"><span>${t("upd")}</span><b>${new Date(x.ts).toLocaleString()}</b></div><div class="kv"><span>${t(cp?"cn":"dn")}</span><b>${n}+</b></div></div></div>
+<div class="ci col"><div class="ch2"><span>${ic(cp?"robot":"sliders",18)} ${t(cp?"ps":"pi")}</span>${cp?`<button class="cb" data-ad="copy" onclick="doCopy('${x.id}')">${ic("copy",14)} ${t("cp")}</button>`:""}</div><div class="tx ${big?"cl":""}" id="bx">${esc(txt)}</div>${big?`<button class="sm" id="sm" data-ad="other" onclick="sm()">${t("mo")} ${ic("cd",16)}</button>`:""}</div>
+<button class="bt d" data-ad="${cp?"copy":"dl"}" onclick="${cp?`doCopy('${x.id}')`:`doDl('${x.id}')`}">${ic(cp?"copy":"dl")} ${t(cp?"ch":"dl")}</button><a class="bt t" target="_blank" rel="noopener" href="${esc(tg)}">${ic("send")} ${t("tg")}</a>
+<div class="ci col" style="text-align:center;margin-top:12px"><b>${t(cp?"rtp":"rtr")}</b><div id="rs"></div><small>${t("tap")}</small></div>`;rate(k,x.id)}
+function sm(){const b=$("bx");b.classList.toggle("cl");$("sm").innerHTML=b.classList.contains("cl")?t("mo")+" "+ic('cd',16):t("ls")+" "+ic('cu',16)}
+let armed=0,last=0,PASS=0,RI=0;
+function adList(){const L=[],u=x=>/^https:\/\//.test(x||"")?x:"";
+if(S.mt_on===undefined&&S.as_on===undefined&&S.ot_on===undefined&&S.ag_on===undefined){if(S.ad_net=="adsgram"){if(S.ad_id)L.push({g:S.ad_id})}else if(u(S.ad_link))L.push({l:S.ad_link});return L}
+if(S.mt_on&&u(S.mt_link))L.push({l:S.mt_link});if(S.as_on&&u(S.as_link))L.push({l:S.as_link});if(S.ag_on&&S.ad_id)L.push({g:S.ad_id});if(S.ot_on&&u(S.ot_link))L.push({l:S.ot_link});return L}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-ad]");if(!el||PASS||!S["ad_"+el.dataset.ad+"_on"])return;const now=Date.now();
+if(armed&&now-armed<18e5){armed=0;last=now;return}
+if(now-last<(S.ad_cd||0)*1e3)return;
+const L=adList();if(!L.length)return;const a=L[RI%L.length];
+if(a.g){e.preventDefault();e.stopPropagation();last=now;RI++;const done=()=>{PASS=1;el.click();PASS=0;if(el.tagName=="INPUT")el.focus()},run=()=>{try{window.Adsgram.init({blockId:String(a.g).trim()}).show().then(done).catch(done)}catch(x){done()}};if(window.Adsgram)return run();const s=document.createElement("script");s.src="https://sad.adsgram.ai/js/sad.min.js";s.onload=run;s.onerror=done;document.head.appendChild(s);return}
+const w=window.open(a.l,"_blank");if(!w)return;RI++;e.preventDefault();e.stopPropagation();armed=now;last=now;toast(t("ab"))},true);
+async function doCopy(id){const x=P[id];try{await navigator.clipboard.writeText(x.text)}catch(e){const a=document.createElement("textarea");a.value=x.text;document.body.appendChild(a);a.select();let ok=0;try{ok=document.execCommand("copy")}catch(_){}a.remove();if(!ok)return toast("Copy failed")}D.ref("prompts/"+id+"/copies").transaction(n=>(n||0)+1);toast(t("ok"))}
+async function doDl(id){const x=Q[id];if(!/^https?:\/\//.test(x.url||""))return toast("No file");window.open(x.url,"_blank","noopener");D.ref("presets/"+id+"/downs").transaction(n=>(n||0)+1);toast(t("dk"))}
+async function rate(k,id){const p="ratings/"+id,s=await D.ref(p).get(),v=s.val()||{},a=Object.values(v),avg=a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):0,mine=v[SID];
+$("rs").innerHTML=[1,2,3,4,5].map(n=>`<span class="st ${n<=(mine||0)?"on":""}" data-ad="other" onclick="sr('${p}',${n},'${k}','${id}')">★</span>`).join("")+` <b>${avg}</b> (${a.length})`}
+function sr(p,n,k,id){D.ref(p+"/"+SID).set(n).then(()=>{toast(t("th"));rate(k,id)}).catch(()=>toast("Already rated"))}
+function cnt(){D.ref("sessions").once("value",s=>{const n=Object.values(s.val()||{}).filter(v=>v>Date.now()-9e4).length,e=$("oc");if(e)e.innerHTML=ic('bar')+" "+n+" "+t("on")})}
+const hb=()=>D.ref("sessions/"+SID).set(Date.now());hb();setInterval(hb,3e4);D.ref("sessions/"+SID).onDisconnect().remove();
+lab();
+</script></body></html>
